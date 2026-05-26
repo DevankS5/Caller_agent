@@ -36,7 +36,7 @@ async def init():
     # ── settings ──────────────────────────────────────────────────────────────
     # { _id: str (key), value: str, updated_at: str }
     await db.create_collection("settings", check_exists=False)
-    await db["settings"].create_index("_id", unique=True)
+    # _id index is auto-created by MongoDB — no manual index needed
     print("✅ settings collection ready")
 
     # ── error_logs ────────────────────────────────────────────────────────────

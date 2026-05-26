@@ -36,7 +36,7 @@ SENSITIVE_KEYS = {
     "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "GOOGLE_API_KEY",
     "TWILIO_AUTH_TOKEN", "CALCOM_API_KEY",
     "AWS_SECRET_ACCESS_KEY", "S3_SECRET_ACCESS_KEY",
-    "DEEPGRAM_API_KEY",
+    "DEEPGRAM_API_KEY", "MONGODB_URI",
 }
 
 
@@ -68,16 +68,16 @@ def init_db() -> None:
     uri = os.getenv("MONGODB_URI", DEFAULTS["MONGODB_URI"])
     db_name = os.getenv("MONGODB_DB", DEFAULTS["MONGODB_DB"])
     if not uri:
-        print("⚠️  MONGODB_URI not set.")
+        print("[WARN] MONGODB_URI not set.")
         return
     try:
         from pymongo import MongoClient
         client = MongoClient(uri, serverSelectionTimeoutMS=5000)
         client[db_name].list_collection_names()
         client.close()
-        print("✅ MongoDB connected")
+        print("[OK] MongoDB connected")
     except Exception as exc:
-        print(f"⚠️  MongoDB connection failed: {exc}")
+        print(f"[WARN] MongoDB connection failed: {exc}")
         print("   Check MONGODB_URI and run mongo_init.py")
 
 
@@ -93,6 +93,7 @@ async def get_all_settings() -> dict:
         "TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_FROM_NUMBER",
         "TWILIO_SIP_DOMAIN", "OUTBOUND_TRUNK_ID", "DEFAULT_TRANSFER_NUMBER",
         "DEEPGRAM_API_KEY",
+        "MONGODB_URI", "MONGODB_DB",
         "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY", "S3_ENDPOINT_URL", "S3_REGION", "S3_BUCKET",
         "CALCOM_API_KEY", "CALCOM_EVENT_TYPE_ID", "CALCOM_TIMEZONE",
         "ENABLED_TOOLS",
